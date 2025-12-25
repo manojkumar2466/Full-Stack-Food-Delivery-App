@@ -14,7 +14,7 @@ const Sidebar = ({sidebarVisibilty}) => {
             <Link className="list-group-item list-group-item-action list-group-item-light p-3" to="/list">
             <i className="bi bi-list-task"></i> List Food</Link>
             <Link className="list-group-item list-group-item-action list-group-item-light p-3" to="/order">
-            <i class="bi bi-cart4"></i> Orders</Link>
+            <i className="bi bi-cart4"></i> Orders</Link>
         </div>
     </div>
   )
