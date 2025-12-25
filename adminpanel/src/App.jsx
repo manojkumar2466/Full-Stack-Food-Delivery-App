@@ -6,6 +6,7 @@ import AddFood from './pages/AddFood/AddFood'
 import ListFood from './pages/ListFood/ListFood'
 import Orders from './pages/Orders/Orders'
 import { useState } from 'react'
+import { ToastContainer } from 'react-toastify';
 
 const App = () => {
 
@@ -21,7 +22,8 @@ const App = () => {
             <Sidebar sidebarVisibilty={sidebarVisibilty}/>
             <div id="page-content-wrapper">
       
-              <Menubar toggleSidebar={toggleSidebar}/>     
+              <Menubar toggleSidebar={toggleSidebar}/>  
+                  <ToastContainer />
                 <div className="container-fluid">
 
                     <Routes>

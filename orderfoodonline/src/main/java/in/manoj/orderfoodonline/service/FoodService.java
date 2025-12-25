@@ -19,7 +19,7 @@ public interface FoodService {
 
     FoodResponse getFoodItem(String id);
 
-    boolean deleteFileFRomS3(String fileName);
+    boolean deleteFileFromS3(String fileName);
 
     void deleteFoodItem(String id);
 

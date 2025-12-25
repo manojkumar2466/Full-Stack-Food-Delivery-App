@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react'
 import { assets } from '../../assets/Assets';
 import { useState } from 'react';
+import { addFood } from '../Services/FoodService';
+import { toast } from 'react-toastify';
 
 const AddFood = () => {
   const [image, setImage]= useState(false);
@@ -8,17 +10,43 @@ const AddFood = () => {
   const [data, setData]= useState({
     name:'',
     description:'',
-    category:''
+    category:'',
+    price:''
   });
 
   useEffect(()=>{
     console.log(data);
   },[data])
 
-  const onChangeHandler=(e)=>{
+  const onChangeHandler=(e)=>{ 
     const name= e.target.name;
     const value= e.target.value;
     setData(data=>({...data, [name]:value}));
+  }
+
+  const onSubmitHandler= async (e)=>{
+    e.preventDefault();
+
+    if(!image){
+      toast.error("Please select an image");
+      return;
+    }
+
+    try{
+      await addFood(data, image);
+      toast.success("Food added successfully");
+      setData({
+        name:'',
+        description:'',
+        category:'',
+        price:''
+      });
+      setImage(null);
+    }
+    catch(err){
+      toast.error("Error while adding food");
+    }
+
   }
   return (
     <div className=" m-4">
@@ -26,7 +54,7 @@ const AddFood = () => {
     <div className="card col-md-4">
       <div className="card-body">
         <h2 className="mb-4">Add Food</h2>
-        <form>
+        <form onSubmit={onSubmitHandler}>
           <div className="mb-3">
             <label htmlFor="name" className="form-label">Food Name</label>
             <input type="text" className="form-control" id="name" required name='name' onChange={onChangeHandler} value={data.name}/>
@@ -37,7 +65,7 @@ const AddFood = () => {
           </div>
            <div className="mb-3">
             <label htmlFor="description" className="form-label">Description</label>
-            <textarea className="form-control" id="message" rows="5" required name='description' onChange={onChangeHandler} value={data.description}></textarea>
+            <textarea className="form-control" id="description" rows="5" required name='description' onChange={onChangeHandler} value={data.description}></textarea>
           </div>
            
           <div className="mb-3">
@@ -53,7 +81,7 @@ const AddFood = () => {
             </select>
           </div>    
           <div className="mb-3">
-            <label htmlfor="price" className="form-label">Price</label>
+            <label htmlFor="price" className="form-label">Price</label>
             <input type="number" className="form-control" id="price" name="price" onChange={onChangeHandler} value={data.price}/>            
           </div> 
          

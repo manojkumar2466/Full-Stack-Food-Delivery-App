@@ -42,7 +42,7 @@ public class FoodServiceImpl implements FoodService{
         String key= UUID.randomUUID().toString()+"."+fileNameExtension;
 
         try{
-            PutObjectRequest putObjectRequest= PutObjectRequest.builder().bucket("springboot-onlinefood-project-bucket").
+            PutObjectRequest putObjectRequest= PutObjectRequest.builder().bucket(bucketName).
                     key(key).
                     acl("public-read")
                     .contentType(file.getContentType())
@@ -53,10 +53,10 @@ public class FoodServiceImpl implements FoodService{
                 return "https://"+bucketName+".s3.amazonaws.com/"+key;
             }
             else{
-                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,"File Upload Failed ");
+                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,"File Upload Failed during S3 putObject");
             }
         }catch (IOException ex){
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "An error occured while loading the file", ex);
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "An error occured while loading the file to S3", ex);
         }
 
     }
@@ -113,7 +113,7 @@ public class FoodServiceImpl implements FoodService{
     }
 
     @Override
-    public boolean deleteFileFRomS3(String fileName) {
+    public boolean deleteFileFromS3(String fileName) {
 
         DeleteObjectRequest deleteObjectRequest= DeleteObjectRequest.builder()
                                                .bucket(bucketName)
@@ -132,7 +132,7 @@ public class FoodServiceImpl implements FoodService{
         String imageUrl= foodResponse.getImageURL();
         String filename= imageUrl.substring(imageUrl.lastIndexOf("/")+1);
 
-        if(deleteFileFRomS3(filename)){
+        if(deleteFileFromS3(filename)){
             foodRepository.deleteById(foodResponse.getId());
         }
 
